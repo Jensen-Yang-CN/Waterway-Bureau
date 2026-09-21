@@ -1,0 +1,51 @@
+{
+  "generated": "2026-08-24",
+  "split_ratio": {
+    "train": 0.7,
+    "val": 0.15,
+    "test": 0.15
+  },
+  "total_imgs": 301,
+  "total_bg": 100,
+  "total_boxes": {
+    "0": 60,
+    "1": 97,
+    "2": 77,
+    "3": 43
+  },
+  "group_count": 235,
+  "multi_image_groups": 19,
+  "per_split": {
+    "train": {
+      "imgs": 211,
+      "bg": 70,
+      "boxes": {
+        "0": 39,
+        "1": 55,
+        "2": 50,
+        "3": 31
+      }
+    },
+    "val": {
+      "imgs": 45,
+      "bg": 15,
+      "boxes": {
+        "0": 12,
+        "1": 25,
+        "2": 13,
+        "3": 6
+      }
+    },
+    "test": {
+      "imgs": 45,
+      "bg": 15,
+      "boxes": {
+        "0": 9,
+        "1": 17,
+        "2": 14,
+        "3": 6
+      }
+    }
+  },
+  "checks_ok": true
+}

@@ -1,0 +1,19 @@
+# 二进制资产不做行尾/编码归一化，避免权重与影像被改写
+* -text
+
+*.pt    binary
+*.zip   binary
+*.jpg   binary
+*.jpeg  binary
+*.png   binary
+*.docx  binary
+*.cache binary
+
+# 文本文件统一 LF，便于跨平台协作
+*.py     text eol=lf
+*.md     text eol=lf
+*.yaml   text eol=lf
+*.yml    text eol=lf
+*.tsv    text eol=lf
+*.txt    text eol=lf
+*.json   text eol=lf

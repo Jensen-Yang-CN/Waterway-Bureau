@@ -1,0 +1,31 @@
+# 三数据集组合训练配置（正样本扩充 + 背景负样本扩充）
+#
+# 用途：伪标注重训。train 与 val 刻意指向同一批图片（过拟合目标），
+#       因此训练日志中的 mAP 只能用于观察拟合程度，不能当作泛化能力指标。
+#
+# 移植说明：交付版不写 `path:` 字段，相对「本文件所在目录」解析（即 autoresearch/）。
+#
+# 与原始服务器配置的差异：
+#   原配置使用 merged_yolo_zh/images/all（301 张母本目录）。
+#   交付版删除了 all 目录 —— 它与 train+val+test 目录逐字节完全相同（301 个文件、约 484MB 纯冗余）。
+#   此处改为并列列出 train / val / test 三个切分目录，图片集合与原来完全等价。
+
+train:
+  - data/merged_yolo_zh/images/train
+  - data/merged_yolo_zh/images/val
+  - data/merged_yolo_zh/images/test
+  - data/AllOriginal0.3_kept/images
+  - data/AllOriginal_neg/images
+
+val:
+  - data/merged_yolo_zh/images/train
+  - data/merged_yolo_zh/images/val
+  - data/merged_yolo_zh/images/test
+  - data/AllOriginal0.3_kept/images
+  - data/AllOriginal_neg/images
+
+names:
+  0: 构件错位          # misalignment
+  1: 可见冲刷裂口      # visible_scour_damage
+  2: 水下冲刷破损      # submerged_scour
+  3: 可见结构破损      # visible_structural_damage

@@ -1,0 +1,123 @@
+{
+  "image_count": 307,
+  "positive_image_count": 205,
+  "background_image_count": 102,
+  "label_file_count": 307,
+  "box_count": 281,
+  "class_counts": {
+    "构件错位": 60,
+    "可见冲刷裂口": 100,
+    "水下冲刷破损": 78,
+    "可见结构破损": 43
+  },
+  "source_archive_count": 7,
+  "source_archives": {
+    "old_annotation_0.zip": {
+      "retained_images": 44,
+      "positive_images": 44,
+      "background_images": 0,
+      "boxes": 49,
+      "class_counts": {
+        "构件错位": 17,
+        "可见冲刷裂口": 2,
+        "水下冲刷破损": 3,
+        "可见结构破损": 27
+      },
+      "source_schema": "old_english"
+    },
+    "old_annotation_1.zip": {
+      "retained_images": 50,
+      "positive_images": 0,
+      "background_images": 50,
+      "boxes": 0,
+      "class_counts": {
+        "构件错位": 0,
+        "可见冲刷裂口": 0,
+        "水下冲刷破损": 0,
+        "可见结构破损": 0
+      },
+      "source_schema": "old_english"
+    },
+    "old_annotation_2.zip": {
+      "retained_images": 37,
+      "positive_images": 22,
+      "background_images": 15,
+      "boxes": 23,
+      "class_counts": {
+        "构件错位": 3,
+        "可见冲刷裂口": 3,
+        "水下冲刷破损": 1,
+        "可见结构破损": 16
+      },
+      "source_schema": "old_english"
+    },
+    "whr_img.zip": {
+      "retained_images": 85,
+      "positive_images": 58,
+      "background_images": 27,
+      "boxes": 63,
+      "class_counts": {
+        "构件错位": 15,
+        "可见冲刷裂口": 24,
+        "水下冲刷破损": 24,
+        "可见结构破损": 0
+      },
+      "source_schema": "new_chinese"
+    },
+    "yjj_img.zip": {
+      "retained_images": 35,
+      "positive_images": 35,
+      "background_images": 0,
+      "boxes": 54,
+      "class_counts": {
+        "构件错位": 9,
+        "可见冲刷裂口": 31,
+        "水下冲刷破损": 14,
+        "可见结构破损": 0
+      },
+      "source_schema": "new_chinese"
+    },
+    "zy_img.zip": {
+      "retained_images": 31,
+      "positive_images": 28,
+      "background_images": 3,
+      "boxes": 68,
+      "class_counts": {
+        "构件错位": 10,
+        "可见冲刷裂口": 30,
+        "水下冲刷破损": 28,
+        "可见结构破损": 0
+      },
+      "source_schema": "new_chinese"
+    },
+    "zzy_img.zip": {
+      "retained_images": 26,
+      "positive_images": 19,
+      "background_images": 7,
+      "boxes": 25,
+      "class_counts": {
+        "构件错位": 6,
+        "可见冲刷裂口": 10,
+        "水下冲刷破损": 9,
+        "可见结构破损": 0
+      },
+      "source_schema": "new_chinese"
+    }
+  },
+  "duplicate_content_group_count": 1,
+  "deduplicated_image_count": 1,
+  "duplicate_content_groups": [
+    [
+      "vid_0005__frame_000003.jpg",
+      "vid_0006__frame_000320.jpg"
+    ]
+  ],
+  "validation": {
+    "missing_images": 0,
+    "duplicate_file_names": 0,
+    "remaining_duplicate_image_content": 0,
+    "orphan_labels": 0,
+    "invalid_yolo_lines": 0,
+    "images_without_matching_label_file": 0
+  }
+}

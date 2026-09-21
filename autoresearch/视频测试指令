@@ -1,0 +1,30 @@
+cd ~/kube-user/CodeBase_YangJunjie/helmet_detection/autoresearch
+# 模型 A（2集KEEP版）—— 整个 长航对内建筑物 文件夹
+yolo predict model=runs/detect/runs/detect/retrain_proven0831/weights/best.pt \
+    source="data/长航对内建筑物" imgsz=1792 conf=0.3 \
+    save=True save_txt=True project=runs/infer name=A_2set_KEEP
+
+# 模型 B（3集+负样本）—— 同一文件夹
+yolo predict model=runs/detect/runs/detect/retrain_0831_3set/weights/best.pt \
+    source="data/长航对内建筑物" imgsz=1792 conf=0.3 \
+    save=True save_txt=True project=runs/infer name=B_3set_neg
+
+# 用 find 遍历所有 mp4（每个模型跑一遍）
+cd ~/kube-user/CodeBase_YangJunjie/helmet_detection/autoresearch
+# 模型 A（2集KEEP版）—— 遍历 长航对内建筑物 下所有 mp4
+find data/长航对内建筑物 -iname "*.mp4" | while read v; do
+  yolo predict model=runs/detect/runs/detect/retrain_proven0831/weights/best.pt \
+      source="$v" imgsz=1792 conf=0.3 save=True save_txt=True \
+      project=runs/infer name=A_2set_KEEP
+done
+
+# 模型 B（3集+负样本）—— 同样全部
+find data/长航对内建筑物 -iname "*.mp4" | while read v; do
+  yolo predict model=runs/detect/runs/detect/retrain_0831_3set/weights/best.pt \
+      source="$v" imgsz=1792 conf=0.3 save=True save_txt=True \
+      project=runs/infer name=B_3set_neg
+done
+
+
+yolo predict model=runs/detect/runs/detect/retrain_proven0831/weights/best.pt source="data/长航对内建筑物/4/DJI_20250410095547_0006_D.mp4" imgsz=1792 conf=0.3 save=True project=runs/infer name=A_2set_KEEP_4
+yolo predict model=runs/detect/runs/detect/retrain_0831_3set/weights/best.pt  source="data/长航对内建筑物/4/DJI_20250410095547_0006_D.mp4" imgsz=1792 conf=0.3 save=True project=runs/infer name=B_3set_neg_4

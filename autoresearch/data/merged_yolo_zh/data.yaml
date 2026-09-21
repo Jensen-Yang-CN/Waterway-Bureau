@@ -1,0 +1,21 @@
+# merged_yolo_zh —— 水工结构损伤 4 类检测数据集
+#
+# 移植说明（重要）
+#   交付版故意不写 `path:` 字段。ultralytics 在 path 缺省时，以「本 yaml 文件所在目录」
+#   作为数据集根目录来解析 train / val / test，因此本仓库克隆到任意路径都能直接使用。
+#   原始服务器版（path 为绝对路径）另存为同目录下的 `data.server.yaml`，仅供溯源。
+#
+# 用法：
+#   python evaluate.py --data data/merged_yolo_zh/data.yaml --split test
+#   yolo detect train data=data/merged_yolo_zh/data.yaml ...
+
+train: images/train   # 211 张
+val: images/val       # 45 张
+test: images/test     # 45 张（终审 holdout，调参阶段不得使用）
+
+# 类别编号 0-3 冻结，与 label_mapping.json 一致
+names:
+  0: 构件错位          # misalignment
+  1: 可见冲刷裂口      # visible_scour_damage
+  2: 水下冲刷破损      # submerged_scour
+  3: 可见结构破损      # visible_structural_damage

@@ -1,0 +1,24 @@
+# ---- Python ----
+__pycache__/
+*.py[cod]
+*.egg-info/
+.venv/
+venv/
+
+# ---- YOLO / ultralytics 运行期缓存（不影响数据与权重） ----
+*.cache
+labels.cache
+runs/**/wandb/
+runs/**/*.tmp
+
+# ---- 编辑器 / 系统 ----
+.idea/
+.vscode/
+.DS_Store
+Thumbs.db
+desktop.ini
+
+# ---- 本仓库**刻意不忽略**的内容（写在这里防止误加规则） ----
+# !data/
+# !runs/
+# !*.pt

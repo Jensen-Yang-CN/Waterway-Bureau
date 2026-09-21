@@ -1,0 +1,27 @@
+# 水工结构损伤检测 —— 运行环境依赖
+#
+# 训练与推理基于 ultralytics YOLO。训练环境为单卡 NVIDIA B200（约 55GB 可用显存），
+# 锚点配置 batch=8 / imgsz=1792 在该显存下稳定（实测约占 20-28GB）；
+# 显存不足时可下调 batch（如 4 或 2），精度会有小幅波动。
+
+# ---- 核心 ----
+ultralytics>=8.3.0        # 本项目在 ultralytics 8.4.115 上验证
+torch>=2.0.0
+torchvision>=0.15.0
+
+# ---- 数据处理与评估 ----
+numpy>=1.24.0
+pandas>=2.0.0            # 读取 runs/**/results.csv
+opencv-python>=4.8.0     # clean_pseudo_labels.py 等使用 cv2
+PyYAML>=6.0              # 解析 data.yaml / args.yaml
+
+# ---- 其它 ----
+tqdm>=4.65.0             # ultralytics 训练进度条依赖
+
+# 说明：agent.py / gate.py / split_data.py 等仅使用 Python 标准库
+# （argparse / subprocess / urllib / csv / json / re / shutil / collections），无额外依赖。
+#
+# 自治训练循环（agent.py）需要一个 OpenAI 兼容的 Chat Completions 端点，
+# 通过环境变量配置，默认指向 DeepSeek 官方 API：
+#   export DEEPSEEK_API_KEY=sk-xxxx
+#   export DEEPSEEK_API_URL=https://api.deepseek.com/chat/completions

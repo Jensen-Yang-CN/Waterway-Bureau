@@ -1,0 +1,11 @@
+# merged_yolo_zh：4 类结构损伤检测（2026-08-24 分组分层切分，70/15/15）
+# 分组依据：vid_* 同视频整组切分，其余独立照片各自成组；类别编号 0-3 冻结。
+path: /root/kube-user/CodeBase_YangJunjie/helmet_detection/autoresearch/data/merged_yolo_zh
+train: images/train
+val: images/val
+test: images/test
+names:
+  0: 构件错位
+  1: 可见冲刷裂口
+  2: 水下冲刷破损
+  3: 可见结构破损
